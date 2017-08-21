@@ -1,6 +1,7 @@
 
 ## 조작방식 : 키보드이동 + 마우스시점변경 
 
+# 키보드 부분
 ![](https://s19.postimg.org/b67rav66b/movement_1.png)
 
 
@@ -54,3 +55,15 @@
 ![](https://s19.postimg.org/nyvvashs3/image.png)
 
 위와 같이 "클래스 디폴트"를 누른 후 디폴트 세팅에서 "Use Controller Rotation Yaw"도 체크할것. 위의 옵션과 한 세트이며, 기능은 "Pawn이 컨트롤러에 입력된 회전값 중 Yaw값을 사용하겠다"라는 의미이다. 다시말하면 Yaw값 외의 다른 Roll,Pitch값은 무시해버리겠다는 소리. 만약 이 3개를 다 켜면 캐릭터가 입력에 따라 상하좌우로 움직이고(Yaw) 앞뒤로 구르고(Roll) 옆으로 돌아가며(Pitch)난장부르스를 출 것이다. 반대로 3개를 다 안 켜게되면 아무런 회전값도 받지 않으므로 캐릭터가 꼼짝하지 않고 망부석인 채로 움직일것이다
+
+
+# 마우스 부분
+
+![](https://s19.postimg.org/toc3v3nyb/image.png)
+
+어렵지 않다. 마우스 상하좌우회전은 마우스 움직임으로 입력받고, 그 자체로 좌표가 들어 있기 때문에 그냥 입력만 해주면 된다.
+
+Add Controller Yaw Input : 입력받은 좌표를 Yaw 좌표에 적용시킨다.
+Add Controller Pitch Input : 입력받은 좌표를 Pitch 좌표에 적용시킨다.
+
+Yaw는 좌우, Pitch는 상하.
