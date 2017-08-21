@@ -1,5 +1,10 @@
 
 ## 조작방식 : 키보드이동 + 마우스시점변경 
+# 컴포넌트 구조
+![](https://s19.postimg.org/nbwyl9kw3/image.png)
+
+Character BP를 기반으로 하여 플레이어용 카메라를 SpringArm에 부착함.
+SpringArm : 카메라를 들고 있는 "스프링 달린 팔"이라고 생각하면됨. 특정 지형지물에 가려서 카메라가 Pawn을 못 비출 상황이 되면 자동적으로 늘었다 줄었다 하면서 조절하여 항상 Pawn을 비출수 있도록 함.
 
 # 키보드 부분
 ![](https://s19.postimg.org/b67rav66b/movement_1.png)
@@ -67,3 +72,11 @@ Add Controller Yaw Input : 입력받은 좌표를 Yaw 좌표에 적용시킨다.
 Add Controller Pitch Input : 입력받은 좌표를 Pitch 좌표에 적용시킨다.
 
 Yaw는 좌우, Pitch는 상하.
+
+## 추가 세팅
+
+![](https://s19.postimg.org/r9k8ao7pf/image.png)
+
+SpringArm 컴포넌트의 디테일 패널에서 Use Pawn Control Rotation을 체크해준다. 이는 "폰이 움직이는 각도 대로 따라간다"라는 기능으로, 폰이 왼쪽으로 가면 왼쪽으로, 오른쪽으로 가면 오른쪽으로 회전하며, 위를 보면 위로, 아래를 보면 아래로 회전한다. 마우스로 컨트롤하는 시점 이동은 사실 "폰이 아니라 카메라"가 움직여야 하고 그 카메라를 붙잡고 있는게 바로 SpringArm이기 때문에, 시점이동을 위해선 해당 옵션을 켜 줘야 "폰 따라 카메라도 움직이기"때문에 시점이동이 가능해진다.
+
+사족으로, 마우스 이동 도식을 보면 분명히 Pitch등 Yaw외의 회전값이 들어가는데도 캐릭터가 빙빙 돌지 않는이유는, 키보드 설정 때 Use Controller Yaw Input외의 다른 두개 옵션을 꺼놨기 때문에 Yaw 외의 다른 회전옵션을 "캐릭터는"받지 않는것. 물론 그 옵션을 켠 적이 없는 카메라(스프링암)은 그대로 받기 때문에 시점은 상하좌우로 빙빙 돌아간다.
